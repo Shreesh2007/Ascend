@@ -1,0 +1,10 @@
+{
+  "name": "ASCEND Personal OS",
+  "short_name": "ASCEND",
+  "description": "A personal operating system for learning, building and growing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#10131b",
+  "theme_color": "#10131b",
+  "icons": []
+}
