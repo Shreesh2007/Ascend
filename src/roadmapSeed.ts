@@ -31,10 +31,28 @@ export async function seedHistoricalRoadmaps(){
  for(const course of historicalCourses){
   const existingSkill=await db.skills.get(course.skill.id);
   if(!existingSkill) await db.skills.add(course.skill);
-  else if(course.skill.progressTotal&&!existingSkill.progressTotal) await db.skills.update(course.skill.id,{progressCurrent:course.skill.progressCurrent,progressTotal:course.skill.progressTotal,progressUpdatedAt:course.skill.progressUpdatedAt,progressNote:course.skill.progressNote});
-  const existing=await db.roadmapItems.where("skillId").equals(course.skill.id).count();
-  if(existing) continue;
-  const rows:RoadmapItem[]=course.items.map((item,index)=>({id:`${course.skill.id}-${index+1}`,skillId:course.skill.id,title:item.title,kind:item.kind,status:"done"}));
+  else {
+   const patch:Partial<Skill>={};
+   if(existingSkill.name==="Full Stack Web Development")patch.name="MERN Stack";
+   if(existingSkill.category!=="Completed Course")patch.category="Completed Course";
+   if(course.skill.progressTotal&&!existingSkill.progressTotal){patch.progressCurrent=course.skill.progressCurrent;patch.progressTotal=course.skill.progressTotal;patch.progressUpdatedAt=course.skill.progressUpdatedAt;patch.progressNote=course.skill.progressNote;}
+   if(Object.keys(patch).length)await db.skills.update(course.skill.id,patch);
+  }
+  const existingRows=await db.roadmapItems.where("skillId").equals(course.skill.id).toArray();
+  if(existingRows.length){
+   let moduleNumber=0;
+   for(let index=0;index<course.items.length;index++){
+    const source=course.items[index];const row=existingRows.find(item=>item.id===`${course.skill.id}-${index+1}`);
+    if(!row)continue;
+    if(source.kind==="module"){
+     moduleNumber++;
+     if(row.title===source.title)await db.roadmapItems.update(row.id,{title:`Module ${moduleNumber} — ${source.title}`});
+    }
+   }
+   continue;
+  }
+  let moduleNumber=0;
+  const rows:RoadmapItem[]=course.items.map((item,index)=>{const title=item.kind==="module"?`Module ${++moduleNumber} — ${item.title}`:item.title;return {id:`${course.skill.id}-${index+1}`,skillId:course.skill.id,title,kind:item.kind,status:"done"};});
   await db.roadmapItems.bulkAdd(rows);
  }
 }
