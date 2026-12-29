@@ -139,26 +139,7 @@ class AscendDB extends Dexie {
       academicAssessments: "id, courseId, dueDate, status, kind",
       problems: "id, platform, externalId, difficulty, topic, status, nextReviewAt"
     });
-    this.version(7).stores({
-      tasks: "id, area, status, dueDate, plannedDate, createdAt, linkType, linkId, courseId, unitId, *topicIds",
-      subjects: "id, semester, name",
-      projects: "id, status, name",
-      skills: "id, category, status, name",
-      habits: "id, name, archivedAt",
-      habitLogs: "id, habitId, date, [habitId+date]",
-      reflections: "id, date",
-      dailyNotes: "id, date",
-      academicCourses: "id, code, semester",
-      academicUnits: "id, courseId, number",
-      academicTopics: "id, unitId, completed, nextReviewAt",
-      weeklyGoals: "id, weekStart, area, status, courseId, unitId, *topicIds",
-      roadmapItems: "id, skillId, parentId, status, kind",
-      projectMilestones: "id, projectId, dueDate, status",
-      syncMetadata: "userId, syncedAt",
-      studySessions: "id, date, courseId, unitId, topicId, *topicIds, activity",
-      academicAssessments: "id, courseId, dueDate, status, kind",
-      problems: "id, platform, externalId, difficulty, topic, status, nextReviewAt"
-    });
+    
   }
 }
 export const db = new AscendDB();
