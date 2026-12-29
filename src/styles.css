@@ -477,3 +477,6 @@
 .progress-count-total{display:grid;gap:1px;text-align:center}
 .progress-count-total b{font:700 16px Manrope;color:var(--accent)}
 @media(max-width:760px){.roadmap-course-row{grid-template-columns:26px minmax(0,1fr) auto;gap:8px}.roadmap-lecture-progress{grid-column:2;grid-row:2}.roadmap-item-status{grid-column:3;grid-row:1}.roadmap-item-manage{grid-column:3;grid-row:2}.roadmap-track-manage{opacity:1}}
+
+.project-certificate-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.project-certificate-name{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
