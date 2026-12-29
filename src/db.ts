@@ -119,7 +119,7 @@ class AscendDB extends Dexie {
       academicAssessments: "id, courseId, dueDate, status, kind",
       problems: "id, platform, externalId, difficulty, topic, status, nextReviewAt"
     });
-    this.version(7).stores({
+        this.version(7).stores({
       tasks: "id, area, status, dueDate, plannedDate, createdAt, linkType, linkId, courseId, unitId, *topicIds",
       subjects: "id, semester, name",
       projects: "id, status, name",
@@ -139,6 +139,7 @@ class AscendDB extends Dexie {
       academicAssessments: "id, courseId, dueDate, status, kind",
       problems: "id, platform, externalId, difficulty, topic, status, nextReviewAt"
     });
+    
   }
 }
 export const db = new AscendDB();
