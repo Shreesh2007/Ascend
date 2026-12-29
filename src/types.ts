@@ -12,7 +12,7 @@ export interface ProjectMilestone { id:string; projectId:string; title:string; d
 export interface Skill { id: string; name: string; category: string; status: "not-started" | "learning" | "practicing" | "complete"; easySolved?:number; mediumSolved?:number; hardSolved?:number; nextReviewAt?:string; leetcodeUsername?:string; statsUpdatedAt?:string; progressCurrent?:number; progressTotal?:number; progressUpdatedAt?:string; progressNote?:string; }
 export interface RoadmapItem { id:string; skillId:string; title:string; kind:"module"|"lecture"|"assignment"|"problem"|"concept"|"project"; status:TaskStatus; parentId?:string; estimatedMinutes?:number; completedAt?:string; progressCurrent?:number; progressTotal?:number; statusNote?:string; }
 export interface WeeklyGoal { id:string; weekStart:string; title:string; area:Area; courseId?:string; unitId?:string; topicIds?:string[]; roadmapItemId?:string; projectId?:string; milestoneId?:string; notes?:string; targetCount?:number; status:"active"|"completed"; createdAt:string; }
-export interface Habit { id: string; name: string; target: string; }
+export interface Habit { id: string; name: string; target: string; archivedAt?: string; }
 export interface HabitLog { id: string; habitId: string; date: string; done: boolean; }
 export interface Reflection { id: string; date: string; mood: string; text: string; }
 export interface DailyNote { id: string; date: string; intention: string; energy: string; }
