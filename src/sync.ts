@@ -255,11 +255,12 @@ export async function chooseCloudAsLocal(): Promise<number> {
   clientOrThrow();
   const session = await getSession();
   if (!session?.user) throw new Error("Sign in before synchronizing.");
+  // Capture local state before the network read. If the user edits while
+  // the cloud snapshot is being fetched, the restore is aborted rather than
+  // silently discarding those newer local changes.
+  const localBeforeRestore = await readLocalSnapshot();
   const remote = await getRemote(session.user.id);
   if (!remote) throw new Error("There is no cloud workspace to restore.");
-  // This is an explicit destructive restore, but still refuse to overwrite
-  // edits made after the remote snapshot was fetched.
-  const localBeforeRestore = await readLocalSnapshot();
   await replaceLocalSnapshot(remote.data, fingerprint(localBeforeRestore));
   const local = await readLocalSnapshot();
   await saveMetadata(session.user.id, remote.revision, fingerprint(local));
