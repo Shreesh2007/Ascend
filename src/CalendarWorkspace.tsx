@@ -16,7 +16,6 @@ const iso = (date: Date) => `${date.getFullYear()}-${String(date.getMonth()+1).p
 const parse = (value: string) => new Date(`${value}T12:00:00`);
 const monthName = (year: number, month: number) => new Date(year, month, 1).toLocaleDateString(undefined,{month:"long"});
 const weekday = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-const sameDay = (a: string | undefined, b: string) => a === b;
 
 export default function CalendarWorkspace({tasks,assessments,courses,milestones,onToggleTask,onAddTask,onOpenPlanner}:Props) {
   const [year,setYear] = useState(2027);
