@@ -131,7 +131,7 @@ export default function App(){
  const q=searchQuery.trim().toLowerCase();
   const searchResults:{id:string;kind:string;title:string;detail:string;view:View;date?:string}[]=[
    ...tasks.filter(x=>!q||`${x.title} ${x.notes||""} ${x.area}`.toLowerCase().includes(q)).slice(0,8).map(x=>({id:`task-${x.id}`,kind:"Task",title:x.title,detail:`${x.area} · ${x.plannedDate||x.dueDate||"Unscheduled"}`,view:"Planner" as View,date:x.plannedDate||x.dueDate})),
-   ...projects.filter(x=>!q||`${x.name} ${x.description}`.toLowerCase().includes(q)).slice(0,5).map(x=>({id:`project-${x.id}`,kind:"Project",title:x.name,detail:x.description||"Project workspace",view:"Projects" as View})),
+   ...projects.filter(x=>!q||`${x.name} ${x.description}`.toLowerCase().includes(q)).slice(0,5).map(x=>({id:`project-${x.id}`,kind:"Project",title:x.name,detail:x.description||"Project workspace",view:"Projects & Internship" as View})),
    ...skills.filter(x=>x.category!=="Problem Stats"&&(!q||`${x.name} ${x.category}`.toLowerCase().includes(q))).slice(0,5).map(x=>({id:`skill-${x.id}`,kind:"Skill",title:x.name,detail:`${x.category} · ${x.status}`,view:"Roadmap" as View})),
    ...roadmap.filter(x=>!q||x.title.toLowerCase().includes(q)).slice(0,7).map(x=>({id:`roadmap-${x.id}`,kind:"Roadmap item",title:x.title,detail:skills.find(s=>s.id===x.skillId)?.name||"Technical Roadmap",view:"Roadmap" as View})),
    ...courses.filter(x=>!q||`${x.code} ${x.name}`.toLowerCase().includes(q)).slice(0,5).map(x=>({id:`course-${x.id}`,kind:"Course",title:`${x.code} · ${x.name}`,detail:`${x.credits} credits`,view:"Academics" as View})),
