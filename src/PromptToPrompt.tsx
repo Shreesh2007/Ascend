@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {Check,ClipboardCopy,Download,FileJson,LockKeyhole,RefreshCw,Sparkles,Upload} from "lucide-react";
+import {Check,ClipboardCopy,FileJson,LockKeyhole,RefreshCw,Sparkles,Upload} from "lucide-react";
 import {db} from "./db";
 import type {AcademicCourse,AcademicTopic,AcademicUnit,Habit,HabitLog,Project,ProjectMilestone,RoadmapItem,Skill,StudySession,Task,WeeklyGoal} from "./types";
 
@@ -10,7 +10,7 @@ const plus=(s:string,n:number)=>{const d=new Date(s+"T12:00:00");d.setDate(d.get
 const fmt=(s:string)=>new Date(s+"T12:00:00").toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
 type PlanAdd={title:string;area:"Academics"|"Technical Roadmap"|"Projects / Research";priority?:"low"|"medium"|"high";plannedDate:string;durationMinutes?:number;notes?:string};
 type PlanUpdate={taskId:string;plannedDate?:string;priority?:"low"|"medium"|"high";durationMinutes?:number;title?:string};
-type Plan={format:"ascend-plan-v1";planDate:string;summary?:string;add?:PlanAdd[];update?:PlanUpdate[]};
+type Plan={format:"ascend-plan-v1";planDate:string;summary?:string;add:PlanAdd[];update:PlanUpdate[]};
 type Props={tasks:Task[];courses:AcademicCourse[];units:AcademicUnit[];topics:AcademicTopic[];skills:Skill[];roadmap:RoadmapItem[];projects:Project[];milestones:ProjectMilestone[];goals:WeeklyGoal[];habits:Habit[];habitHistory:HabitLog[];sessions:StudySession[];onRefresh:()=>Promise<void>};
 function safeText(v:unknown,max=180){return typeof v==="string"?v.trim().slice(0,max):"";}
 function parsePlan(raw:string):Plan{
