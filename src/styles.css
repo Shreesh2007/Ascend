@@ -156,3 +156,6 @@
 .lecture-counter{flex:0 0 auto!important;flex-direction:row!important}
 @media(max-width:720px){.roadmap-item-actions{gap:5px}.lecture-counter{gap:3px}.roadmap-item select{max-width:96px}}
 .lecture-progress-input{width:42px!important;min-width:42px!important;padding:3px 4px!important;border:1px solid var(--border)!important;border-radius:6px!important;background:var(--panel)!important;color:var(--text)!important;text-align:center;font-size:11px!important;font-variant-numeric:tabular-nums}
+
+/* Route-level lazy loading placeholders */
+.workspace-loading{padding:24px;color:var(--muted);font-size:12px;min-height:88px;display:flex;align-items:center;}
