@@ -90,13 +90,8 @@ export async function seedReactCourse(){
   const id=`react-course-module-${module.number}`;
   const row:RoadmapItem={id,skillId:skill.id,title:`Module ${module.number} — ${module.title}`,kind:"module",status:module.done?"done":"todo",estimatedMinutes:module.minutes,progressCurrent:module.done?module.lectures:0,progressTotal:module.lectures,statusNote:module.done?"Confirmed complete from the user's course screenshots.":"Remaining module; lecture count and duration imported from the user's course screenshots."};
   const existing=await db.roadmapItems.get(id);
-  if(existing){
-   // Completed modules 3–11 are grounded in the screenshots. Preserve any later progress the user records.
-   const patch:Partial<RoadmapItem>={title:row.title,kind:row.kind,estimatedMinutes:row.estimatedMinutes,progressTotal:row.progressTotal,statusNote:row.statusNote};
-   if(existing.progressCurrent===undefined)patch.progressCurrent=module.done?module.lectures:0;
-   if(existing.status===undefined)patch.status=module.done?"done":"todo";
-   await db.roadmapItems.update(id,patch);
-  }else await db.roadmapItems.add(row);
+  // Existing rows may contain user-edited titles, progress and completion state.
+  if(!existing) await db.roadmapItems.add(row);
  }
  // The first five assignment checkpoints are complete; preserve any later user updates to 6–9.
  for(let i=1;i<=9;i++){
