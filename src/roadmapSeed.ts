@@ -4,7 +4,7 @@ import type { RoadmapItem, Skill } from "./types";
 // Imported from the user's existing Notion course trackers on 28 Dec 2026.
 // The completed historical Full Stack course is kept separate from active roadmap work.
 const historicalCourses: Array<{skill:Skill;items:Array<{title:string;kind:RoadmapItem["kind"]}>}> = [
-  { skill:{id:"skill-mern-course",name:"Full Stack Web Development",category:"Completed Course",status:"complete",progressCurrent:182,progressTotal:182,progressUpdatedAt:"2026-11-19",progressNote:"lectures completed"}, items:[
+  { skill:{id:"skill-mern-course",name:"MERN Stack",category:"Completed Course",status:"complete",progressCurrent:182,progressTotal:182,progressUpdatedAt:"2026-11-19",progressNote:"lectures completed"}, items:[
     ...["Getting Started with Tutedude Platform","Intro to Web Development","Fundamentals of Web Technology","HTML","CSS","HTML CSS Project","Javascript","The Killer Website (Frontend Project)","Tailwind CSS","ReactJs","NodeJs","ExpressJs","MongoDB","Bootstrap","MERN Fullstack project","MERN Authentication & Security"].map(title=>({title,kind:"module" as const})),
     ...Array.from({length:9},(_,i)=>({title:`Assignment ${i+1}`,kind:"assignment" as const})),
     {title:"Final Assessment — Passed",kind:"assignment"}
@@ -37,6 +37,46 @@ export async function seedHistoricalRoadmaps(){
   const rows:RoadmapItem[]=course.items.map((item,index)=>({id:`${course.skill.id}-${index+1}`,skillId:course.skill.id,title:item.title,kind:item.kind,status:"done"}));
   await db.roadmapItems.bulkAdd(rows);
  }
+}
+
+export async function seedDsaCourse(){
+ const name="Data Structures & Algorithms";
+ let skill=(await db.skills.toArray()).find(s=>s.name.toLowerCase()===name.toLowerCase());
+ if(!skill){skill={id:"skill-dsa-course",name,category:"Completed Course",status:"complete"};await db.skills.add(skill);}
+ else if(skill.category!=="Completed Course"||skill.status!=="complete")await db.skills.update(skill.id,{category:"Completed Course",status:"complete"});
+ const modules=[
+  [1,"Getting Started with Tutedude Platform",1,1,5],
+  [2,"Introduction",7,7,96],
+  [3,"Recursion",18,18,213],
+  [4,"Array Representations",10,10,88],
+  [5,"Array ADT",27,27,196],
+  [6,"Strings",10,10,51],
+  [7,"Matrices",11,11,72],
+  [8,"Sparse Matrix and Polynomial Representation",6,6,41],
+  [9,"Linked List",41,41,162],
+  [10,"Sparse Matrix Polynomial Expressions",2,2,9],
+  [11,"Stack",10,10,68],
+  [12,"Queue",9,9,49],
+  [13,"Trees",17,17,86],
+  [14,"Binary Search Tree",8,8,44],
+  [15,"AVL Trees",6,6,35],
+  [16,"Search Trees",6,6,32],
+  [17,"Heap",8,8,42],
+  [18,"Sorting Techniques",10,10,54],
+  [19,"Hashing Techniques",6,6,33],
+  [20,"Graphs",12,12,76],
+  [21,"Asymptotic Notations",1,1,6]
+ ] as const;
+ for(const [number,title,lectures,total,minutes] of modules){
+  const id=`dsa-course-module-${number}`;
+  if(!await db.roadmapItems.get(id))await db.roadmapItems.add({id,skillId:skill.id,title:`Module ${number} — ${title}`,kind:"module",status:"done",progressCurrent:lectures,progressTotal:total,estimatedMinutes:minutes,completedAt:"2026-07-24T00:00:00.000Z"});
+ }
+ for(let number=1;number<=6;number++){
+  const id=`dsa-course-assignment-${number}`;
+  if(!await db.roadmapItems.get(id))await db.roadmapItems.add({id,skillId:skill.id,title:`Assignment ${number}`,kind:"assignment",status:"done",completedAt:"2026-07-24T00:00:00.000Z"});
+ }
+ const assessmentId="dsa-course-final-assessment";
+ if(!await db.roadmapItems.get(assessmentId))await db.roadmapItems.add({id:assessmentId,skillId:skill.id,title:"Final Assessment — Passed",kind:"concept",status:"done",completedAt:"2026-07-24T00:00:00.000Z"});
 }
 
 export async function seedResearchMilestones(){
