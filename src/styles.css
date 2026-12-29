@@ -326,3 +326,32 @@
 .calendar-import-teaser{display:flex;align-items:center;gap:13px;padding:15px 17px}.calendar-import-icon{width:34px;height:34px;display:grid;place-items:center;flex:0 0 auto;border-radius:9px;background:#29334c;color:#aebaff}.calendar-import-teaser>div:nth-child(2){flex:1;min-width:0}.calendar-import-teaser b{font:650 11px Manrope}.calendar-import-teaser p{font-size:9px;line-height:1.55;color:var(--muted);margin:4px 0 0}.calendar-import-teaser>.tag{flex:0 0 auto}
 @media(max-width:900px){.year-month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-month-layout{grid-template-columns:1fr}.calendar-agenda-list{min-height:100px}}
 @media(max-width:620px){.year-calendar-hero{align-items:flex-start;flex-direction:column}.year-calendar-hero-side{min-width:100%;grid-template-columns:1fr auto auto;align-items:center}.year-calendar-hero-side>b{font-size:21px}.year-calendar-hero h1 span{display:block;margin-top:5px}.calendar-toolbar{align-items:flex-start;flex-direction:column}.calendar-toolbar-actions{width:100%;justify-content:flex-end}.year-month-grid{grid-template-columns:1fr}.year-month-card{padding:13px}.mini-month-grid{gap:4px}.mini-day{height:26px}.calendar-month-panel{padding:10px}.calendar-weekday-head,.calendar-day-grid{gap:3px}.calendar-day{min-height:54px;padding:6px 4px}.calendar-day>span{font-size:9px}.calendar-import-teaser{align-items:flex-start}.calendar-import-teaser>.tag{display:none}.calendar-month-summary{flex-direction:column}}
+
+
+/* Prompt to Prompt · daily review and safe plan import */
+.p2p-intro{display:flex;gap:14px;align-items:flex-start;padding:18px;margin:16px 0}
+.p2p-intro h3,.p2p-card h3{font:750 17px Manrope;margin:0 0 7px}
+.p2p-intro p,.p2p-card>p{font-size:11px;line-height:1.65;color:var(--muted);margin:0 0 14px}
+.p2p-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.p2p-card{padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.p2p-date{display:grid;gap:6px;font-size:10px;color:var(--muted)}
+.p2p-date input{max-width:220px}
+.p2p-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}
+.p2p-stats span{display:grid;gap:4px;font-size:9px;color:var(--muted)}
+.p2p-stats b{font:750 19px Manrope;color:var(--text)}
+.p2p-details{border-top:1px solid var(--line);padding-top:10px}
+.p2p-details summary{font-size:10px;color:var(--muted);cursor:pointer}
+.p2p-details pre{max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:10px/1.65 "DM Mono",monospace;color:var(--muted);background:var(--surface-secondary);padding:12px;border-radius:9px;margin-top:10px}
+.p2p-import{width:100%;min-height:190px;resize:vertical;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);padding:12px;font:10px/1.6 "DM Mono",monospace}
+.p2p-plan-preview{display:grid;gap:10px;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.p2p-plan-preview>p{font-size:10px;line-height:1.55;color:var(--muted);margin:0}
+.p2p-plan-preview>b{font-size:10px}
+.p2p-change{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-top:1px solid var(--line)}
+.p2p-change>div{display:grid;gap:4px;min-width:0}
+.p2p-change>div>b{font-size:10px;overflow-wrap:anywhere}
+.p2p-change small{font-size:9px;color:var(--muted)}
+.p2p-safety{display:flex;gap:12px;align-items:flex-start;padding:15px 18px;margin-top:14px;color:var(--muted)}
+.p2p-safety>svg{flex:none;color:#9eafff}
+.p2p-safety b{font-size:11px;color:var(--text)}
+.p2p-safety p{font-size:9px;line-height:1.6;margin:5px 0 0}
+@media(max-width:760px){.p2p-grid{grid-template-columns:1fr}.p2p-intro,.p2p-card{padding:14px}.p2p-stats{gap:5px}.p2p-stats b{font-size:16px}}
