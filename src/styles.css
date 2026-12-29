@@ -458,3 +458,25 @@
 .certificate-preview-modal>footer{border-top:1px solid var(--border,#30384a)}
 .certificate-preview-modal>footer a{color:var(--accent,#aab7ff);font-size:13px;text-decoration:none}
 @media(max-width:640px){.certificate-preview-backdrop{padding:8px}.certificate-preview-modal{width:100%;height:94vh;border-radius:14px}.certificate-preview-modal>header,.certificate-preview-modal>footer{padding:12px}.certificate-preview-body iframe{min-height:0}}
+
+
+/* Roadmap refinements: clear progress controls, editable catalogue and predictable ordering */
+.roadmap-track-manage,.roadmap-item-manage{display:flex;align-items:center;gap:4px;opacity:.72;transition:opacity .18s}
+.roadmap-library-card:hover .roadmap-track-manage,.roadmap-course-row:hover .roadmap-item-manage,.roadmap-track-manage:focus-within,.roadmap-item-manage:focus-within{opacity:1}
+.roadmap-track-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.roadmap-inline-edit{display:flex;align-items:center;gap:5px;min-width:0}
+.roadmap-inline-edit input{min-width:0;width:min(260px,100%);background:var(--panel2);border:1px solid var(--accent);border-radius:8px;padding:7px 9px;color:var(--text)}
+.roadmap-inline-edit button{border:1px solid var(--line);background:var(--panel2);border-radius:7px;padding:7px;display:grid;place-items:center}
+.roadmap-course-row{grid-template-columns:30px minmax(140px,1fr) auto auto auto;gap:12px}
+.roadmap-item-manage{justify-content:flex-end}
+.roadmap-lecture-progress{display:flex;align-items:center;gap:9px;padding:6px 9px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(167,180,255,.09),rgba(255,255,255,.025));min-width:132px}
+.roadmap-lecture-progress label{display:grid;gap:2px}
+.progress-count-label,.progress-count-total small{font:500 8px 'DM Mono',monospace;letter-spacing:.12em;color:var(--muted)}
+.roadmap-lecture-progress input{width:42px;border:0!important;background:transparent!important;padding:0!important;text-align:center;font:700 17px Manrope;color:var(--text);outline:none}
+.progress-count-divider{color:var(--muted);font-size:13px}
+.progress-count-total{display:grid;gap:1px;text-align:center}
+.progress-count-total b{font:700 16px Manrope;color:var(--accent)}
+@media(max-width:760px){.roadmap-course-row{grid-template-columns:26px minmax(0,1fr) auto;gap:8px}.roadmap-lecture-progress{grid-column:2;grid-row:2}.roadmap-item-status{grid-column:3;grid-row:1}.roadmap-item-manage{grid-column:3;grid-row:2}.roadmap-track-manage{opacity:1}}
+
+.project-certificate-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.project-certificate-name{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis}

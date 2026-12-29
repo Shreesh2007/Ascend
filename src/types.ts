@@ -7,10 +7,10 @@ export interface Task {
   linkType?: "topic" | "roadmap" | "project" | "milestone"; linkId?: string; createdAt: string; completedAt?: string;
 }
 export interface Subject { id: string; name: string; semester: string; progress: number; color: string; }
-export interface Project { id: string; name: string; description: string; status: "active" | "paused" | "completed"; nextMilestone: string; githubUrl?: string; deadline?: string; }
+export interface Project { id: string; name: string; description: string; status: "active" | "paused" | "completed"; nextMilestone: string; githubUrl?: string; deadline?: string; certificateDataUrl?:string; certificateFileName?:string; certificateMimeType?:string; certificateUploadedAt?:string; }
 export interface ProjectMilestone { id:string; projectId:string; title:string; dueDate?:string; status:TaskStatus; createdAt:string; }
 export interface Skill { id: string; name: string; category: string; status: "not-started" | "learning" | "practicing" | "complete"; easySolved?:number; mediumSolved?:number; hardSolved?:number; nextReviewAt?:string; leetcodeUsername?:string; statsUpdatedAt?:string; progressCurrent?:number; progressTotal?:number; progressUpdatedAt?:string; progressNote?:string; certificateDataUrl?:string; certificateFileName?:string; certificateMimeType?:string; certificateUploadedAt?:string; }
-export interface RoadmapItem { id:string; skillId:string; title:string; kind:"module"|"lecture"|"assignment"|"problem"|"concept"|"project"; status:TaskStatus; parentId?:string; estimatedMinutes?:number; completedAt?:string; progressCurrent?:number; progressTotal?:number; statusNote?:string; }
+export interface RoadmapItem { id:string; skillId:string; title:string; kind:"module"|"lecture"|"assignment"|"problem"|"concept"|"project"; status:TaskStatus; parentId?:string; estimatedMinutes?:number; completedAt?:string; progressCurrent?:number; progressTotal?:number; statusNote?:string; order?:number; }
 export interface WeeklyGoal { id:string; weekStart:string; title:string; area:Area; courseId?:string; unitId?:string; topicIds?:string[]; roadmapItemId?:string; projectId?:string; milestoneId?:string; notes?:string; targetCount?:number; status:"active"|"completed"; createdAt:string; }
 export interface Habit { id: string; name: string; target: string; archivedAt?: string; }
 export interface HabitLog { id: string; habitId: string; date: string; done: boolean; }
