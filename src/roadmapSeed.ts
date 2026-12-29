@@ -103,8 +103,7 @@ export async function seedReactCourse(){
   const id=`react-course-assignment-${i}`;
   const existing=await db.roadmapItems.get(id);
   const row:RoadmapItem={id,skillId:skill.id,title:i===9?"Assignment 9 — Project":`Assignment ${i}`,kind:i===9?"project":"assignment",status:i<=5?"done":"todo",statusNote:i<=5?"Shown as completed in the user's course progress screenshots.":"Not submitted in the latest supplied course screenshots."};
-  if(existing){if(i<=5)await db.roadmapItems.update(id,row);else await db.roadmapItems.update(id,{title:row.title,kind:row.kind,statusNote:row.statusNote});}
-  else await db.roadmapItems.add(row);
+  if(!existing) await db.roadmapItems.add(row);
  }
  await removeLegacyRoadmapItems(["react-course-final-project"]);
  // Preserve the source course platform's aggregate checkpoint without overwriting later user edits.
@@ -121,7 +120,7 @@ export async function seedTechnicalRoadmap(){
    {id:"ts-integration",title:"Apply TypeScript in a React feature",kind:"project"}
   ]},
  ];
- for(const plan of plans){const skill=await findSkill(plan.skillName);if(!skill)continue;for(const item of plan.items){const existing=await db.roadmapItems.get(item.id);if(existing){await db.roadmapItems.update(item.id,{skillId:skill.id,title:item.title,kind:item.kind});continue;}await db.roadmapItems.add({id:item.id,skillId:skill.id,title:item.title,kind:item.kind,status:item.status||"todo"});}}
+ for(const plan of plans){const skill=await findSkill(plan.skillName);if(!skill)continue;for(const item of plan.items){const existing=await db.roadmapItems.get(item.id);if(existing) continue;await db.roadmapItems.add({id:item.id,skillId:skill.id,title:item.title,kind:item.kind,status:item.status||"todo"});}}
  await removeLegacyRoadmapItems(["seed-typescript","typescript-foundations"]);
  const placeholderTitles=new Set(["python foundations and practice","typescript fundamentals","next.js fundamentals","cybersecurity foundations"]);
  const placeholders=(await db.roadmapItems.toArray()).filter(item=>placeholderTitles.has(item.title.toLowerCase()));
@@ -144,8 +143,7 @@ async function seedPythonCourse(){
  await removeLegacyRoadmapItems(legacyIds);
  for(const [number,title,minutes,lectures] of pythonModules){
   const id=`python-course-module-${number}`;const existing=await db.roadmapItems.get(id);
-  if(existing){await db.roadmapItems.update(id,{skillId:skill.id,title:`Module ${number} — ${title}`,kind:"module",estimatedMinutes:minutes,progressTotal:lectures,statusNote:"Lecture completion is tracked as a count; individual lecture titles were not included in the screenshots."});}
-  else await db.roadmapItems.add({id,skillId:skill.id,title:`Module ${number} — ${title}`,kind:"module",status:"todo",estimatedMinutes:minutes,progressCurrent:0,progressTotal:lectures,statusNote:"Lecture completion is tracked as a count; individual lecture titles were not included in the screenshots."});
+  if(!existing) await db.roadmapItems.add({id,skillId:skill.id,title:`Module ${number} — ${title}`,kind:"module",status:"todo",estimatedMinutes:minutes,progressCurrent:0,progressTotal:lectures,statusNote:"Lecture completion is tracked as a count; individual lecture titles were not included in the screenshots."});
  }
  for(let i=0;i<pythonAssignments.length;i++){
   const id=`python-course-assignment-${i+1}`;const existing=await db.roadmapItems.get(id);
@@ -161,7 +159,7 @@ const nextAssignments=["Routing Assignment","Data Fetching & API Routes","State 
 async function seedNextJsCourse(){
  const skill=(await db.skills.toArray()).find(s=>["next.js","nextjs"].includes(s.name.toLowerCase()));if(!skill)return;
  await removeLegacyRoadmapItems(["next-foundations","next-data","next-config","next-auth","next-state","next-api","next-deploy","next-expense-project","seed-nextjs"]);
- for(const [number,title,minutes,lectures] of nextModules){const id=`nextjs-course-module-${number}`;const existing=await db.roadmapItems.get(id);if(existing)await db.roadmapItems.update(id,{skillId:skill.id,title:`Module ${number} — ${title}`,kind:"module",estimatedMinutes:minutes,progressTotal:lectures,statusNote:"Lecture titles were not included in the supplied screenshots; completion is tracked by count."});else await db.roadmapItems.add({id,skillId:skill.id,title:`Module ${number} — ${title}`,kind:"module",status:"todo",estimatedMinutes:minutes,progressCurrent:0,progressTotal:lectures,statusNote:"Lecture titles were not included in the supplied screenshots; completion is tracked by count."});}
+ for(const [number,title,minutes,lectures] of nextModules){const id=`nextjs-course-module-${number}`;const existing=await db.roadmapItems.get(id);if(!existing) await db.roadmapItems.add({id,skillId:skill.id,title:`Module ${number} — ${title}`,kind:"module",status:"todo",estimatedMinutes:minutes,progressCurrent:0,progressTotal:lectures,statusNote:"Lecture titles were not included in the supplied screenshots; completion is tracked by count."});}
  for(let i=0;i<nextAssignments.length;i++){const id=`nextjs-course-assignment-${i+1}`;if(!(await db.roadmapItems.get(id)))await db.roadmapItems.add({id,skillId:skill.id,title:`Assignment ${i+1} — ${nextAssignments[i]}`,kind:"assignment",status:"todo"});}
 }
 const cyberModules:Array<{number:number;title:string;minutes?:number;lectures?:number}>=[
@@ -173,15 +171,10 @@ const cyberAssignments:Array<[number,string]>=[
 async function seedCybersecurityCourse(){
  const skill=(await db.skills.toArray()).find(s=>s.name.toLowerCase().includes("cybersecurity"));if(!skill)return;
  await removeLegacyRoadmapItems(["cyber-foundations","cyber-info-sec","cyber-app-sec","cyber-network-sec","cyber-crypto","cyber-grc","cyber-soc","cyber-practice","seed-cyber"]);
- for(const module of cyberModules){const id=`cyber-course-module-${module.number}`;const existing=await db.roadmapItems.get(id);const patch={title:`Module ${module.number} — ${module.title}`,estimatedMinutes:module.minutes,progressTotal:module.lectures,statusNote:module.lectures?"Lecture completion is tracked by count; individual titles were not supplied.":"Lecture count and duration were not visible in the supplied screenshots."};if(existing)await db.roadmapItems.update(id,{skillId:skill.id,kind:"module",...patch});else await db.roadmapItems.add({id,skillId:skill.id,...patch,kind:"module",status:"todo",progressCurrent:0});}
+ for(const module of cyberModules){const id=`cyber-course-module-${module.number}`;const existing=await db.roadmapItems.get(id);const patch={title:`Module ${module.number} — ${module.title}`,estimatedMinutes:module.minutes,progressTotal:module.lectures,statusNote:module.lectures?"Lecture completion is tracked by count; individual titles were not supplied.":"Lecture count and duration were not visible in the supplied screenshots."};if(!existing) await db.roadmapItems.add({id,skillId:skill.id,...patch,kind:"module",status:"todo",progressCurrent:0});}
  for(const [number,title] of cyberAssignments){const id=`cyber-course-assignment-${number}`;if(!(await db.roadmapItems.get(id)))await db.roadmapItems.add({id,skillId:skill.id,title:`Assignment ${number} — ${title}`,kind:number===19?"project":"assignment",status:"todo"});}
 }
-async function removeLegacyRoadmapItems(ids:string[]){
- for(const id of ids){
-  const linked=await db.tasks.where("linkId").equals(id).toArray();
-  for(const task of linked)await db.tasks.update(task.id,{linkType:undefined,linkId:undefined});
-  const goals=(await db.weeklyGoals.toArray()).filter(goal=>goal.roadmapItemId===id);
-  for(const goal of goals)await db.weeklyGoals.update(goal.id,{roadmapItemId:undefined});
-  await db.roadmapItems.delete(id);
- }
+async function removeLegacyRoadmapItems(_ids:string[]){
+ // Deliberately retain legacy records during automatic bootstrap. Removing a
+ // roadmap row can orphan user tasks/goals; cleanup needs an explicit migration.
 }
