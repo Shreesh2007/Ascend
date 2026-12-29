@@ -2,7 +2,7 @@ export type Area = "Academics" | "Technical Roadmap" | "Projects / Research";
 export type TaskStatus = "todo" | "doing" | "done";
 export interface Task {
   id: string; title: string; area: Area; status: TaskStatus; priority: "low" | "medium" | "high";
-  dueDate?: string; plannedDate?: string; durationMinutes?: number; actualMinutes?: number; notes?: string;
+  dueDate?: string; plannedDate?: string; durationMinutes?: number; actualMinutes?: number; focusStartedAt?: string; focusElapsedSeconds?: number; focusSessionActive?: boolean; notes?: string;
   courseId?: string; unitId?: string; topicIds?: string[];
   linkType?: "topic" | "roadmap" | "project" | "milestone"; linkId?: string; createdAt: string; completedAt?: string;
 }
