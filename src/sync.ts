@@ -107,7 +107,7 @@ function normalizeSnapshot(value: unknown): WorkspaceSnapshot {
   return { app: "ASCEND", schemaVersion: 2, createdAt: typeof snapshot.createdAt === "string" ? snapshot.createdAt : new Date().toISOString(), tables };
 }
 
-async function replaceLocalSnapshot(snapshot: WorkspaceSnapshot): Promise<void> {
+async function replaceLocalSnapshot(snapshot: WorkspaceSnapshot, expectedLocalFingerprint?: string): Promise<void> {
   snapshot = normalizeSnapshot(snapshot);
   const rows = (name: TableName) => snapshot.tables[name] as Record<string, unknown>[];
   const ids = (name: TableName) => new Set(rows(name).map((row) => row.id as string));
@@ -140,6 +140,15 @@ async function replaceLocalSnapshot(snapshot: WorkspaceSnapshot): Promise<void> 
   await db.transaction("rw", [db.academicCourses, db.academicUnits, db.academicTopics, db.tasks, db.subjects,
     db.projects, db.skills, db.habits, db.habitLogs, db.reflections, db.dailyNotes, db.weeklyGoals,
     db.roadmapItems, db.projectMilestones, db.studySessions, db.academicAssessments, db.problems], async () => {
+    // A download is destructive to the local workspace. Re-check inside the
+    // write transaction so edits made while the network request was in flight
+    // cannot be silently replaced by a stale cloud snapshot.
+    if (expectedLocalFingerprint !== undefined) {
+      const current = await readLocalSnapshot();
+      if (fingerprint(current) !== expectedLocalFingerprint) {
+        throw new Error("Local data changed while cloud sync was running. Nothing was replaced; run sync again to review the latest state.");
+      }
+    }
     for (const name of tableNames) {
       const table = (db as unknown as Record<TableName, { clear: () => Promise<void>; bulkPut: (records: unknown[]) => Promise<unknown> }>)[name];
       if (name === "reflections") continue;
@@ -216,7 +225,7 @@ export async function syncWorkspace(): Promise<SyncResult> {
     return { status: "synced", revision, direction: "uploaded" };
   }
   if (cloudChanged) {
-    await replaceLocalSnapshot(remote.data);
+    await replaceLocalSnapshot(remote.data, fingerprint(local));
     const downloaded = await readLocalSnapshot();
     await saveMetadata(session.user.id, remote.revision, fingerprint(downloaded));
     return { status: "synced", revision: remote.revision, direction: "downloaded" };
