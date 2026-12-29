@@ -6,7 +6,7 @@ import type { Session } from "@supabase/supabase-js";
 import type { AcademicAssessment, AcademicCourse, AcademicTopic, AcademicUnit, Area, Habit, HabitLog, Project, ProjectMilestone, Reflection, RoadmapItem, Skill, StudySession, Task, WeeklyGoal } from "./types";
 import AcademicOperations from "./AcademicOperations";
 import DsaStatsWorkspace from "./DsaStatsWorkspace";
-import { consolidateDuplicateTracks, seedHistoricalRoadmaps, seedResearchMilestones, seedReactCourse, seedTechnicalRoadmap } from "./roadmapSeed";
+import { seedHistoricalRoadmaps, seedResearchMilestones, seedReactCourse, seedTechnicalRoadmap } from "./roadmapSeed";
 import RoadmapWorkspace from "./RoadmapWorkspace";
 import WeeklyReviewWorkspace from "./WeeklyReviewWorkspace";
 
@@ -46,8 +46,6 @@ export default function App(){
   ];
   let existing=await db.skills.toArray();
   for(const track of tracks){let skill=existing.find(s=>track.aliases.some(a=>s.name.toLowerCase().includes(a)));if(!skill){skill={id:`skill-${track.key}`,name:track.name,category:track.category,status:track.status};await db.skills.add(skill);existing=[...existing,skill];}if(track.key==="react"&&!skill.progressTotal)await db.skills.update(skill.id,{progressCurrent:33,progressTotal:57,progressUpdatedAt:"2026-12-19",progressNote:"Last recorded course progress"});}
-  // Consolidate duplicate visible tracks before importing their full catalogues.
-  await consolidateDuplicateTracks();
   // Seed detailed course catalogues only after their parent skill records exist.
   await seedHistoricalRoadmaps(); await seedResearchMilestones(); await seedReactCourse(); await seedTechnicalRoadmap();
   await reconcileWorkspaceDefaults();
