@@ -19,6 +19,7 @@ function loadSyncModule() {
 
 type View = "Overview" | "Planner" | "Academics" | "Roadmap" | "LeetCode" | "Review" | "Projects" | "Routine" | "Reflections" | "Settings";
 const areas: Area[] = ["Academics","Technical Roadmap","Projects / Research"];
+const cloudStatus = import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY ? "Supabase credentials configured" : "Local-only — add Supabase credentials to enable cloud sync";
 const nav: {label:View;icon:typeof LayoutDashboard}[] = [{label:"Overview",icon:LayoutDashboard},{label:"Planner",icon:CalendarDays},{label:"Academics",icon:BookOpen},{label:"Roadmap",icon:Compass},{label:"LeetCode",icon:Code2},{label:"Review",icon:ClipboardCheck},{label:"Projects",icon:FolderKanban},{label:"Routine",icon:Flame},{label:"Reflections",icon:Brain},{label:"Settings",icon:ShieldCheck}];
 const uid=()=>crypto.randomUUID();
 const iso=(d:Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
