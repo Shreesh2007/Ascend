@@ -228,6 +228,14 @@ export async function chooseLocalAsCloud(): Promise<number> {
   clientOrThrow();
   const session = await getSession();
   if (!session?.user) throw new Error("Sign in before synchronizing.");
+  // IndexedDB is shared by browser profiles, while cloud snapshots are account-private.
+  // Never offer one account's local workspace as another account's first-sync baseline.
+  const previousAccounts = (await db.syncMetadata.toArray())
+    .map(entry => entry.userId)
+    .filter(userId => userId !== session.user.id);
+  if (previousAccounts.length > 0) {
+    throw new Error("This device has sync history for a different ASCEND account. Export a backup and restore the intended account's cloud copy before linking this device; local data will not be uploaded across accounts.");
+  }
   const [local, remote] = await Promise.all([readLocalSnapshot(), getRemote(session.user.id)]);
   const revision = await writeRemote(local, remote?.revision ?? 0);
   await saveMetadata(session.user.id, revision, fingerprint(local));
