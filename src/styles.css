@@ -480,3 +480,14 @@
 
 .project-certificate-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
 .project-certificate-name{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
+
+/* Roadmap row layout correction: use an actual grid so long titles keep readable width. */
+.roadmap-course-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto auto;align-items:center;gap:10px;}
+.roadmap-course-row-copy{min-width:0;width:100%;}
+.roadmap-course-row-copy b{display:block;white-space:normal;overflow-wrap:break-word;word-break:normal;}
+.roadmap-item-manage{min-width:max-content;}
+.roadmap-lecture-progress{min-width:124px;justify-content:center;}
+.roadmap-item-status{min-width:102px;}
+@media(max-width:1050px){.roadmap-course-row{grid-template-columns:26px minmax(0,1fr) auto;gap:8px;}.roadmap-course-row-copy{grid-column:2;grid-row:1;}.roadmap-item-manage{grid-column:3;grid-row:1;}.roadmap-lecture-progress{grid-column:2;grid-row:2;justify-self:start;}.roadmap-item-status{grid-column:3;grid-row:2;justify-self:end;}}
+@media(max-width:520px){.roadmap-course-row{grid-template-columns:24px minmax(0,1fr);gap:8px;}.roadmap-course-row-copy{grid-column:2;grid-row:1;}.roadmap-item-manage{grid-column:2;grid-row:2;justify-content:flex-start;}.roadmap-lecture-progress{grid-column:2;grid-row:3;}.roadmap-item-status{grid-column:2;grid-row:4;justify-self:start;width:auto;min-width:130px;}}
