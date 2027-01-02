@@ -29,8 +29,9 @@ export default function CalendarWorkspace({tasks,assessments,courses,milestones,
     ...milestones.filter(x=>x.dueDate).map(x=>({date:x.dueDate!,kind:"milestone" as const,title:x.title,detail:"Project milestone",status:x.status}))
   ],[taskEvents,assessments,courses,milestones]);
   const daysInYear = useMemo(()=>Array.from({length:12},(_,m)=>({month:m,days:new Date(year,m+1,0).getDate(),offset:(new Date(year,m,1).getDay()+6)%7})),[year]);
-  const selectedEvents = events.filter(e=>e.date===selectedDate);
+  const selectedEvents = events.filter(e=>e.date===selectedDate).sort((a,b)=>{const rank=(kind:string)=>kind==="assessment"?0:kind==="milestone"?1:2;return rank(a.kind)-rank(b.kind)||a.title.localeCompare(b.title);});
   const yearEvents = events.filter(e=>e.date.startsWith(String(year)+"-"));
+  const overdueCount=events.filter(event=>event.date<today&&event.status!=="done"&&event.status!=="completed"&&event.status!=="submitted").length;
   const dateLabel = parse(selectedDate).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
   const openMonth = (m:number) => {setMonth(m);setSelectedDate(iso(new Date(year,m,1)));};
   const moveMonth = (delta:number) => {
@@ -46,7 +47,7 @@ export default function CalendarWorkspace({tasks,assessments,courses,milestones,
         <h1>{year}<span> / COMMAND CALENDAR</span></h1>
         <p>A living view of your academics, technical roadmap, projects and the time in between.</p>
       </div>
-      <div className="year-calendar-hero-side"><span>YEAR AT A GLANCE</span><b>{yearEvents.length}</b><small>scheduled items</small></div>
+      <div className="year-calendar-hero-side"><span>YEAR AT A GLANCE</span><b>{yearEvents.length}</b><small>scheduled items</small>{overdueCount>0&&<small className="calendar-overdue-count">{overdueCount} overdue across your workspace</small>}</div>
     </div>
     <div className="calendar-toolbar panel">
       <div className="calendar-view-label"><span className="eyebrow">{month===null?"ANNUAL OVERVIEW":"MONTHLY VIEW"}</span><b>{month===null?`January — December ${year}`: `${monthName(year,month)} ${year}`}</b></div>
