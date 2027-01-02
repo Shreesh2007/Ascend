@@ -561,3 +561,11 @@
 .task-planned-duration{display:inline-flex;align-items:center;gap:6px;width:max-content;margin:9px 0 5px;padding:6px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--muted);font-size:10px;font-weight:650;letter-spacing:.01em}
 .task-planned-duration svg{color:var(--accent)}
 .task-card-actions .text-btn{gap:6px}
+
+/* Planner shows planned and manually editable actual duration only. */
+.task-duration-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0 5px}
+.task-duration-row>span{display:inline-flex;align-items:center;gap:6px;width:max-content;padding:6px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:10px;font-weight:650;color:var(--muted)}
+.task-duration-row .task-planned-duration svg{color:var(--accent)}
+.task-duration-row .task-actual-duration{color:var(--text);background:var(--accent-soft);border-color:transparent}
+.task-card-actions .task-log-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:7px 11px;border:1px solid transparent;border-radius:8px;background:var(--accent-soft);color:var(--text);font-size:11px;font-weight:650;white-space:nowrap}
+@media(max-width:560px){.task-duration-row{gap:6px}.task-duration-row>span{padding:6px 8px}}
