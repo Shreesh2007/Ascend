@@ -503,3 +503,14 @@
 .roadmap-item-check.status-done{background:#285445;border-color:#397a64;color:#8be0bf;}
 @media(max-width:760px){.roadmap-course-row{grid-template-columns:26px minmax(0,1fr) auto;gap:8px;}.roadmap-course-row-copy{grid-column:2;grid-row:1;}.roadmap-item-manage{grid-column:3;grid-row:1;}.roadmap-lecture-progress{grid-column:2;grid-row:2;justify-self:start;}.roadmap-item-check{grid-column:1;grid-row:1;}}
 @media(max-width:520px){.roadmap-course-row{grid-template-columns:24px minmax(0,1fr);gap:8px;}.roadmap-course-row-copy{grid-column:2;grid-row:1;}.roadmap-item-manage{grid-column:2;grid-row:2;justify-content:flex-start;}.roadmap-lecture-progress{grid-column:2;grid-row:3;}.roadmap-item-check{grid-column:1;grid-row:1;}}
+
+
+/* Editable project milestones */
+.milestone-row{display:flex;align-items:center;gap:9px;min-width:0;}
+.milestone-row>span{flex:1;min-width:0;}
+.milestone-action{flex:0 0 auto;opacity:.7;}
+.milestone-row:hover .milestone-action,.milestone-action:focus-visible{opacity:1;}
+.milestone-edit-fields{display:flex;align-items:center;gap:7px;flex:1;min-width:0;}
+.milestone-edit-fields input{min-width:0;width:100%;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--text);padding:7px 8px;font:inherit;}
+.milestone-edit-fields input[type=date]{max-width:145px;}
+@media(max-width:620px){.milestone-row{flex-wrap:wrap;}.milestone-edit-fields{flex-basis:100%;order:2;}.milestone-edit-fields input[type=date]{max-width:130px;}}
