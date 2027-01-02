@@ -18,9 +18,9 @@ const monthName = (year: number, month: number) => new Date(year, month, 1).toLo
 const weekday = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 
 export default function CalendarWorkspace({tasks,assessments,courses,milestones,onToggleTask,onAddTask,onOpenPlanner}:Props) {
-  const [year,setYear] = useState(2027);
+  const [year,setYear] = useState(()=>new Date().getFullYear());
   const [month,setMonth] = useState<number|null>(null);
-  const [selectedDate,setSelectedDate] = useState("2027-01-01");
+  const [selectedDate,setSelectedDate] = useState(()=>iso(new Date()));
   const today = iso(new Date());
   const taskEvents = useMemo(()=>tasks.map(task=>({date:task.plannedDate||task.dueDate,kind:"task" as const,task})).filter((x):x is {date:string;kind:"task";task:Task}=>!!x.date),[tasks]);
   const events = useMemo(()=>[

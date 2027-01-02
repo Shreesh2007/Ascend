@@ -569,3 +569,27 @@
 .task-duration-row .task-actual-duration{color:var(--text);background:var(--accent-soft);border-color:transparent}
 .task-card-actions .task-log-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:7px 11px;border:1px solid transparent;border-radius:8px;background:var(--accent-soft);color:var(--text);font-size:11px;font-weight:650;white-space:nowrap}
 @media(max-width:560px){.task-duration-row{gap:6px}.task-duration-row>span{padding:6px 8px}}
+
+/* ASCEND-wide refinement: consistent surfaces, focus states and responsive layouts */
+:root{--panel-raised:#1c2230;--accent-soft:rgba(167,180,255,.13)}
+button,input,select,textarea{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.panel{border-color:color-mix(in srgb,var(--line) 82%,transparent)}
+.panel:hover{border-color:color-mix(in srgb,var(--accent) 20%,var(--line))}
+.page-heading{gap:20px;align-items:flex-end}
+.page-heading p{max-width:680px;line-height:1.7}
+.primary-btn,.secondary-btn,.icon-btn,.text-btn{min-height:36px}
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-1px)}
+.p2p-workspace{display:grid;gap:18px}
+.p2p-main-card{display:grid;gap:18px}
+.p2p-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:22px}
+.p2p-card-top h3{margin:7px 0}
+.p2p-card-top p{max-width:650px;line-height:1.7}
+.p2p-copy-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.p2p-copy-row>span,.p2p-footnote{font-size:11px;color:var(--muted)}
+.p2p-details{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.p2p-details summary{padding:13px 15px;cursor:pointer;color:var(--text);font-size:12px;font-weight:650;background:rgba(255,255,255,.02)}
+.p2p-details pre{max-height:560px;overflow:auto;margin:0;padding:16px;background:#111621;color:#cbd2e2;font:11px/1.75 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.p2p-footnote{margin:0;line-height:1.6}
+@media(max-width:760px){.p2p-card-top{flex-direction:column}.p2p-date{width:100%}.p2p-copy-row{align-items:flex-start;flex-direction:column}.page-heading{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
