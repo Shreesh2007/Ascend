@@ -56,6 +56,24 @@ export async function signOut(): Promise<void> {
   if (error) throw error;
 }
 
+export async function updateAccountEmail(email: string): Promise<void> {
+  const client = clientOrThrow();
+  const { data: sessionData, error: sessionError } = await client.auth.getSession();
+  if (sessionError) throw sessionError;
+  if (!sessionData.session) throw new Error("Sign in before changing your email.");
+  const { error } = await client.auth.updateUser({ email });
+  if (error) throw error;
+}
+
+export async function updateAccountPassword(password: string): Promise<void> {
+  const client = clientOrThrow();
+  const { data: sessionData, error: sessionError } = await client.auth.getSession();
+  if (sessionError) throw sessionError;
+  if (!sessionData.session) throw new Error("Sign in before changing your password.");
+  const { error } = await client.auth.updateUser({ password });
+  if (error) throw error;
+}
+
 async function readLocalSnapshot(): Promise<WorkspaceSnapshot> {
   const tables = {} as Record<TableName, unknown[]>;
   for (const name of tableNames) {
